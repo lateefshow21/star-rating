@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Star Rating</title>
+  <style>
+    body { background: #2c3e50; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; color: white; }
+    .stars { font-size: 3em; cursor: pointer; }
+    .star { transition: 0.2s; }
+    .star:hover, .star.active { color: #f1c40f; }
+  </style>
+</head>
+<body>
+  <div class="stars">
+    <span class="star" onclick="rate(1)">Star</span>
+    <span class="star" onclick="rate(2)">Star</span>
+    <span class="star" onclick="rate(3)">Star</span>
+    <span class="star" onclick="rate(4)">Star</span>
+    <span class="star" onclick="rate(5)">Star</span>
+  </div>
+  <p id="rating">Rate: 0</p>
+  <script>
+    function rate(n) {
+      document.querySelectorAll('.star').forEach((s,i) => s.classList.toggle('active', i < n));
+      document.getElementById('rating').textContent = `Rate: ${n}/5`;
+    }
+  </script>
+</body>
+</html>
